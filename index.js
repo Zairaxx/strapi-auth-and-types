@@ -60,8 +60,16 @@ const renderStartPage = async () => {
     }
 }
 
+const uploadFile = async () => {
+    let imageFiles = document.querySelector("#file").files
+    let formData = new FormData();
+    formData.append("files", imageFiles[0])
+    await axios.post("http://localhost:1337/api/upload/",formData);
+}
+
 
 renderStartPage();
 
 document.querySelector("#registerBtn").addEventListener("click", register)
 document.querySelector("#loginBtn").addEventListener("click", login)
+document.querySelector("#upload").addEventListener("click", uploadFile)
